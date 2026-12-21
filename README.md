@@ -1,267 +1,129 @@
-# GitHubPagesForGAP
+[![Build Status](https://github.com/homalg-project/CddInterface/actions/workflows/CI.yml/badge.svg?branch=master)](https://github.com/homalg-project/CddInterface/actions?query=workflow%3ACI+branch%3Amaster)
+[![Code Coverage](https://codecov.io/github/homalg-project/CddInterface/coverage.svg?branch=master&token=)](https://codecov.io/gh/homalg-project/CddInterface)
 
-This repository can be used to quickly set up a website hosted by
-[GitHub](https://github.com/) for GAP packages using a GitHub repository.
-Specifically, this uses [GitHub pages](https://pages.github.com/)
-by adding a `gh-pages` branch to your package repository which
-contains data generated from the `PackageInfo.g` file of your package.
+# The GAP 4 package `CddInterface'
 
-## Initial setup
+## Why CddInterface
 
-The easiest way to do this is to run the `setup-gh-pages` shell script
-provided in the [GitHubPagesForGAP]() from within a git clone of your
-package's GitHub repository.
+Every convex polyhedron P has two representations, one as the intersection of finite halfspaces and the other as Minkowski sum of the convex hull of
+finite points and the nonnegative hull of finite directions. These are called H-representation and V-representation, respectively.
 
-In case this does not work, or if you want to really know what's going
-on, you can also follow the manual instructions described after the fold.
+[CddInterface](https://homalg-project.github.io/CddInterface/) is a gap interface with the C package [Cddlib
+](https://www.inf.ethz.ch/personal/fukudak/cdd_home/) which among other things can translate between H,V- representations of a polyhedron P and solve linear programming problems over P, i.e. a problem of maximizing and minimizing a linear function over P. A list of all available operations can be found in the manual.pdf available at [Releases-Page](https://github.com/homalg-project/CddInterface/releases).
 
-------
+## Prerequisites
 
-The following instructions assume you do not already have a `gh-pages`
-branch in your repository. If you do have one, you should delete it before
-following these instructions.
+To use CddInterace, it has to be compiled. That means you need at the very
+least a C compiler on your system. If you managed to install GAP, you probably
+already have one, so we won't cover this here. However, various other
+prerequisites are needed, described below.
 
-1. Go into your clone of your package repository.
+### ... when building from a `git` clone
 
-2. Setup a `gh-pages` branch in a `gh-pages` subdirectory.
+If you are building CddInterface directly from `git`, you first need
+to generate the `configure` script. This require autoconf. On
+Debian and Ubuntu, you can install it via
+    
+    sudo apt-get install autoconf
 
-   Users with a recent enough git version (recommended is >= 2.7.0)
-   can do this using a "worktree", via the following commands:
+On macOS, if you are using Homebrew, you can install it via
 
-   ```sh
-   # Add a new remote pointing to the GitHubPagesForGAP repository
-   git remote add -f gh-gap https://github.com/gap-system/GitHubPagesForGAP
+    brew install autoconf
 
-   # Create a fresh gh-pages branch from the new remote
-   git branch gh-pages gh-gap/gh-pages --no-track
+Then run
 
-   # Create a new worktree and change into it
-   git worktree add gh-pages gh-pages
-   cd gh-pages
-   ```
+    ./autogen.sh
 
-   Everybody else should instead do the following, with the URL
-   in the initial clone command suitably adjusted:
+Now proceed as in the next section
 
-   ```sh
-   # Create a fresh clone of your repository, and change into it
-   git clone https://github.com/USERNAME/REPOSITORY gh-pages
-   cd gh-pages
+### ... when building a release version
 
-   # Add a new remote pointing to the GitHubPagesForGAP repository
-   git remote add gh-gap https://github.com/gap-system/GitHubPagesForGAP
-   git fetch gh-gap
+Compiling CddInterface requires development headers for the GMP library as well
+as for cddlib. On Debian or Ubuntu, you can install these via
 
-   # Create a fresh gh-pages branch from the new remote
-   git checkout -b gh-pages gh-gap/gh-pages --no-track
-   ```
+    sudo apt-get install libgmp-dev libcdd-dev
 
-5. Add in copies of your `PackageInfo.g`, `README` (or `README.md`) and manual:
+On macOS, if you are using Homebrew, you can install them via
 
-   ```
-   cp -f ../PackageInfo.g ../README* .
-   cp -f ../doc/*.{css,html,js,txt} doc/
-   ```
+    brew install gmp cddlib
 
-6. Now run the `update.g` GAP script. This extracts data from your
-   `PackageInfo.g` file and puts that data into `_data/package.yml`.
-   From this, the website template can populate the web pages with
-   some sensible default values.
+Most other package managers include comparable packages, at least for GMP.
+For cddlib, if your package manager does not provide it, we describe
+further down how to install it yourself.
 
-   ```
-   gap update.g
-   ```
 
-7. Commit and push everything.
+## Installation
 
-   ```
-   git add PackageInfo.g README* doc/ _data/package.yml
-   git commit -m "Setup gh-pages based on GitHubPagesForGAP"
-   git push --set-upstream origin gh-pages
-   ```
+Assuming the prerequisites are present (see the previous section),
+you can now build cddlib as follows:
 
-That's it. You can now see your new package website under
-https://USERNAME.github.io/REPOSITORY/ (of course after
-adjusting USERNAME and REPOSITORY suitably).
+    ./configure --with-gaproot=path/to/gaproot
+    make
 
+where the `path/to/gaproot` is the path to the folder where you installed and
+compiled GAP and which contains the file `sysinfo.gap`. The default value is
+`../..`.
 
-## Using an existing gh-pages branch
+## Simple installation (includes building the current cdd from source):
 
-If you previously set up [GitHubPagesForGAP]() and thus already have a `gh-pages`
-branch, you may on occasion have need to make a fresh clone of your package
-repository, and then also would like to recreate the `gh-pages` directory.
+For a simplified installation, try the following command in the main CddInterface directory
 
-The easiest way to do this is to run the `setup-gh-pages` shell script
-provided in the [GitHubPagesForGAP]() from within a git clone of your
-package's GitHub repository.
+    ./install.sh path/to/gaproot
 
-In case this does not work, or if you want to really know what's going
-on, you can also follow the manual instructions described after the fold.
+If that does not work, try the following:
 
-------
+## Advanced installation (includes building the current cdd from source):
 
-Users with a recent enough git version (recommended is >= 2.7)
-can do this using a "worktree", via the following commands:
+Go inside the CddInterface directory and download some release of
+[cddlib](https://github.com/cddlib/cddlib/releases) and extract it. For
+example the release 0.94m:
+    
+    wget https://github.com/cddlib/cddlib/releases/download/0.94m/cddlib-0.94m.tar.gz
+    tar xvf cddlib-0.94m.tar.gz
+    ln -sf $(pwd)/cddlib-0.94m $(pwd)/current_cddlib
 
-   ```sh
-   git branch gh-pages origin/gh-pages
-   git worktree add gh-pages gh-pages
-   ```
+After that, compile cddlib via
+    
+    cd current_cddlib
+    mkdir build
+    ./bootstrap
+    ./configure --prefix=$(pwd)/build
+    make
+    make install
 
-If you are using an older version of git, you can instead use a second clone
-of your repository instead:
+Cdd should now be installed in the `build` directory. After that, go back to the CddInterface main folder
+and install CddInterface with the following commands
 
-   ```sh
-   git clone -b gh-pages https://github.com/USERNAME/REPOSITORY gh-pages
-   ```
+    ./autogen.sh
+    ./configure --with-gaproot=path/to/gaproot --with-cddlib=$(pwd)/current_cddlib/build
+    make
 
+After that, you should be able to load CddInterface.
 
-## Adjusting the content and layout
+## Documentation
+To create the documentation:
+    
+    gap makedoc.g
 
-[GitHubPagesForGAP]() tries to automatically provide good defaults for
-most packages. However, you can tweak everything about it:
+To run the test files
 
-* To adjust the page layout, edit the files `stylesheets/styles.css`
-and `_layouts/default.html`.
+    gap tst/testall.g
+    
+## Update
+The package can be updated using the following commands
 
-* To adjust the content of the front page, edit `index.md` (resp.
-  for the content of the sidebar, edit `_layouts/default.html`
+    git pull
+    make
 
-* You can also add additional pages, in various formats (HTML,
-Markdown, Textile, ...).
+## Using the package via Docker
+With docker app you can run an image of the newest version of gap && CddInterface via
+the command
 
-For details, please consult the [Jekyll](http://jekyllrb.com/)
-manual.
+    docker run -it ghcr.io/homalg-project/gap-docker-master:latest
 
+## License
 
-## Testing the site locally
-
-If you would like to test your site on your own machine, without
-uploading it to GitHub (where it is visible to the public), you can do
-so by installing [Jekyll](http://jekyllrb.com/), the static web site
-generator used by GitHub to power GitHub Pages.
-
-Once you have installed Jekyll as described on its homepage, you can
-test the website locally as follows:
-
-1. Go to the `gh-pages` directory we created above.
-
-2. Run jekyll (this launches a tiny web server on your machine):
-
-   ```
-   jekyll serve -w
-   ```
-
-3. Visit the URL http://localhost:4000 in a web browser.
-
-
-## Updating after you made a release
-
-Whenever you make a release of your package (and perhaps more often than
-that), you will want to update your website. The easiest way is to use
-the `release` script from the [ReleaseTools][], which performs all
-the necessary steps for you, except for the very last of actually
-publishing the package (and it can do even that for you, if you
-pass the `-p` option to it).
-
-However, you can also do it manually. The steps for doing it are quite
-similar to the above:
-
-1. Go to the `gh-pages` directory we created above.
-
-2. Add in copies of your `PackageInfo.g`, `README` (or `README.md`) and manual:
-
-   ```
-   cp -f ../PackageInfo.g ../README* .
-   cp -f ../doc/*.{css,html,js,txt} doc/
-   ```
-
-3. Now run the `update.g` GAP script.
-
-4. Commit and push the work we have just done.
-
-   ```
-   git add PackageInfo.g README* doc/ _data/package.yml
-   git commit -m "Update web pages"
-   git push
-   ```
-
-A few seconds after you have done this, your changes will be online
-under https://USERNAME.github.io/REPOSITORY/ .
-
-
-## Updating to a newer version of GitHubPagesForGAP
-
-Normally you should not have to ever do this. However, if you really want to,
-you can attempt to update to the most recent version of [GitHubPagesForGAP]() via
-the following instructions. The difficulty of such an update depends on how
-much you tweaked the site after initially cloning [GitHubPagesForGAP]().
-
-1. Go to the `gh-pages` directory we created above.
-   Make sure that there are no uncommitted changes, as they will be lost
-   when following these instructions.
-
-2. Make sure the `gh-gap` remote exists and has the correct URL. If in doubt,
-   just re-add it:
-   ```
-   git remote remove gh-gap
-   git remote add gh-gap https://github.com/gap-system/GitHubPagesForGAP
-   ```
-
-3. Attempt to merge the latest GitHubPagesForGAP.
-   ```
-   git pull gh-gap gh-pages
-   ```
-
-4. If this produced no errors and just worked, skip to the next step.
-   But it is quite likely that you will have conflicts in the file
-   `_data/package.yml`, or in your `README` or `PackageInfo.g` files.
-   These can usually be resolved by entering this:
-   ```
-   cp ../PackageInfo.g ../README* .
-   gap update.g
-   git add PackageInfo.g README* _data/package.yml
-   ```
-   If you are lucky, these were the only conflicts (check with `git status`).
-   If no merge conflicts remain, finish with this command:
-   ```
-   git commit -m "Merge gh-gap/gh-pages"
-   ```
-   If you still have merge conflicts, and don't know how to resolve them, or
-   get stuck some other way, you can abort the merge process and revert to the
-   original state by issuing this command:
-   ```
-   git merge --abort
-   ```
-
-5. You should be done now. Don't forget to push your changes if you want them
-   to become public.
-
-
-## Packages using GitHubPagesForGAP
-
-The majority of packages listed on <https://gap-packages.github.io> use
-[GitHubPagesForGAP](). If you want some specific examples, here are some:
-
-* <https://gap-packages.github.io/anupq>
-* <https://gap-packages.github.io/cvec>
-* <https://gap-packages.github.io/genss>
-* <https://gap-packages.github.io/io>
-* <https://gap-packages.github.io/NormalizInterface>
-* <https://gap-packages.github.io/nq>
-* <https://gap-packages.github.io/orb>
-* <https://gap-packages.github.io/polenta>
-* <https://gap-packages.github.io/recog>
-
-
-## Contact
-
-Please submit bug reports, suggestions for improvements and patches via
-the [issue tracker](https://github.com/gap-system/GitHubPagesForGAP/issues).
-
-You can also contact me directly via [email](max@quendi.de).
-
-Copyright (c) 2013-2025 Max Horn
-
-[GitHubPagesForGAP]: https://github.com/gap-system/GitHubPagesForGAP
-[ReleaseTools]: https://github.com/gap-system/ReleaseTools
+CddInterface is free software; you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation; either version 2 of the License, or (at your option) any later
+version.
