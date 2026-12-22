@@ -1,7 +1,7 @@
 LoadPackage( "CddInterface" );
 
 #! @Chunk Example5
-#! To illustrate the using of these functions, let us solve the linear program given by:
+#! To illustrate the use of these functions, let us solve the linear program given by:
 #! $$\textbf{Maximize}\;\;P(x,y)= 1-2x+5y,\;\mathrm{with}$$
 #! $$100\leq x \leq 200,80\leq y\leq 170,y \geq -x+200.$$
 #! We bring the inequalities to the form $b+AX\geq 0$ and get:

@@ -68,7 +68,7 @@ DeclareGlobalFunction( "Cdd_PolyhedronByGenerators" );
 #! @Arguments P, i
 #! @Returns a CddPolyhedron
 #! @Description 
-#! The function returns the Fourier projection of the polyhedron in the subspace $(O,x_1,\dots,x_{i-1},x_{i+1},\dots,x_n)$ after applying the Fourier elemination algorithm to get rid of the variable $x_{i}$.
+#! The function returns the Fourier projection of the polyhedron in the subspace $(O,x_1,\dots,x_{i-1},x_{i+1},\dots,x_n)$ after applying the Fourier elimination algorithm to get rid of the variable $x_{i}$.
 DeclareOperation( "Cdd_FourierProjection" , [ IsCddPolyhedron, IsInt ] );
 #! @InsertChunk Fourier
 
@@ -188,7 +188,7 @@ DeclareAttribute( "Cdd_InteriorPoint",  IsCddPolyhedron  );
 #! @Returns a list
 #! @Description
 #! This function takes a $H$-represented polyhedron **P** and returns a list. Every entry in this 
-#! list is a again a list, contains the dimension and linearity of the face defined as a polyhedron over the 
+#! list is again a list, contains the dimension and linearity of the face defined as a polyhedron over the 
 #! same system of inequalities.
 DeclareAttribute( "Cdd_Faces",  IsCddPolyhedron  );
 
@@ -197,7 +197,7 @@ DeclareAttribute( "Cdd_Faces",  IsCddPolyhedron  );
 #! @Description
 #! This function takes a $H$-represented polyhedron **P** and a positive integer **d**. 
 #! The output is a list. Every entry in this 
-#! list is the linearity of an **d**- dimensional face of **P** defined as a polyhedron over the 
+#! list is the linearity of a **d**- dimensional face of **P** defined as a polyhedron over the 
 #! same system of inequalities.
 KeyDependentOperation( "Cdd_FacesWithFixedDimension", IsCddPolyhedron, IsInt, ReturnTrue );
 
@@ -205,7 +205,7 @@ KeyDependentOperation( "Cdd_FacesWithFixedDimension", IsCddPolyhedron, IsInt, Re
 #! @Returns a list
 #! @Description
 #! This function takes a $H$-represented polyhedron **P** and returns a list. Every entry in this 
-#! list is a again a list, contains the dimension, linearity of the face defined as a polyhedron over the 
+#! list is again a list, contains the dimension, linearity of the face defined as a polyhedron over the 
 #! same system of inequalities and an interior point in the face.
 DeclareAttribute( "Cdd_FacesWithInteriorPoints",  IsCddPolyhedron  );
 
@@ -214,7 +214,7 @@ DeclareAttribute( "Cdd_FacesWithInteriorPoints",  IsCddPolyhedron  );
 #! @Description
 #! This function takes a $H$-represented polyhedron **P** and a positive integer **d**.
 #! The output is a list. Every entry in this 
-#! list is a again a list, contains the linearity of the face defined as a polyhedron over the 
+#! list is again a list, contains the linearity of the face defined as a polyhedron over the 
 #! same system of inequalities and an interior point in this face.
 KeyDependentOperation( "Cdd_FacesWithFixedDimensionAndInteriorPoints", IsCddPolyhedron, IsInt, ReturnTrue );
 
@@ -223,7 +223,7 @@ KeyDependentOperation( "Cdd_FacesWithFixedDimensionAndInteriorPoints", IsCddPoly
 #! @Returns a list
 #! @Description
 #! This function takes a $H$-represented polyhedron **P** and returns a list. Every entry in this 
-#! is the linearity of a facet defined as a polyhedron over the 
+#! list is the linearity of a facet defined as a polyhedron over the 
 #! same system of inequalities.
 DeclareAttribute( "Cdd_Facets",  IsCddPolyhedron  );
 
@@ -231,7 +231,7 @@ DeclareAttribute( "Cdd_Facets",  IsCddPolyhedron  );
 #! @Returns a list
 #! @Description
 #! This function takes a $H$-represented polyhedron **P** and returns a list. Every entry in this 
-#! is the linearity of a ray ($1$-dimensional face) defined as a polyhedron over the
+#! list is the linearity of a ray ($1$-dimensional face) defined as a polyhedron over the
 #! same system of inequalities.
 DeclareAttribute( "Cdd_Lines",  IsCddPolyhedron  );
 
@@ -257,7 +257,7 @@ DeclareProperty( "Cdd_IsEmpty", IsCddPolyhedron );
 #! @Arguments P
 #! @Returns true or false
 #! @Description
-#! The output is <C>true</C> if the polyhedron is cone and <C>false</C> otherwise
+#! The output is <C>true</C> if the polyhedron is a cone and <C>false</C> otherwise
 DeclareProperty( "Cdd_IsCone", IsCddPolyhedron );
 
 #! @Arguments P
