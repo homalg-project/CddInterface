@@ -3,7 +3,7 @@ LoadPackage( "CddInterface" );
 #! @Chunk Fourier
 #! To illustrate this projection, Let  $P= \mathrm{conv}( (1,2), (4,5) )$ in $\mathbb{Q}^2$.
 #! $\newline$
-#! To find its projection on the subspace $(O, x_1)$, we apply the Fourier elemination to get rid of $x_2$
+#! To find its projection on the subspace $(O, x_1)$, we apply the Fourier elimination to get rid of $x_2$
 #! @Example
 P := Cdd_PolyhedronByGenerators( [ [ 1, 1, 2 ], [ 1, 4, 5 ] ] );
 #! <Polyhedron given by its V-representation>

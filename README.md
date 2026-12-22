@@ -13,7 +13,7 @@ finite points and the nonnegative hull of finite directions. These are called H-
 
 ## Prerequisites
 
-To use CddInterace, it has to be compiled. That means you need at the very
+To use CddInterface, it has to be compiled. That means you need at the very
 least a C compiler on your system. If you managed to install GAP, you probably
 already have one, so we won't cover this here. However, various other
 prerequisites are needed, described below.
@@ -21,7 +21,7 @@ prerequisites are needed, described below.
 ### ... when building from a `git` clone
 
 If you are building CddInterface directly from `git`, you first need
-to generate the `configure` script. This require autoconf. On
+to generate the `configure` script. This requires autoconf. On
 Debian and Ubuntu, you can install it via
     
     sudo apt-get install autoconf
